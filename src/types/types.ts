@@ -24,6 +24,7 @@ export interface ButtonProps {
 }
 
 export interface FormProps {
+  children: ReactNode;
   url: string;
   text: string;
   buttonTitle: string;
