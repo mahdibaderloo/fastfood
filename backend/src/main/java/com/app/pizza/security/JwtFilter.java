@@ -49,6 +49,11 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
+        if (jwtService.isTokenRevoked(jwt)) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
         final String username = jwtService.extractUsername(jwt);
 
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {

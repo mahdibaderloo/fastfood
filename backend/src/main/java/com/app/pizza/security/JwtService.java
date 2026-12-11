@@ -5,6 +5,7 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 @Service
@@ -32,6 +34,9 @@ public class JwtService {
 
     @Value("${jwt.refresh.expiration}")
     private long refreshTokenExpiration;
+
+    // بلاک‌لیست درون‌حافظه‌ای: کلید = توکن، مقدار = زمان انقضای توکن (میلی‌ثانیه)
+    private final Map<String, Long> blacklist = new ConcurrentHashMap<>();
 
     private SecretKey getSigningKey() {
         byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
@@ -150,5 +155,36 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+    }
+
+    public void revokeToken(String token) {
+        if (token == null || token.isBlank()) {
+            return;
+        }
+        Date expiration = extractExpiration(token);
+        if (expiration != null) {
+            blacklist.put(token, expiration.getTime());
+        }
+    }
+
+    public boolean isTokenRevoked(String token) {
+        if (token == null || token.isBlank()) {
+            return false;
+        }
+        Long expirationMillis = blacklist.get(token);
+        if (expirationMillis == null) {
+            return false;
+        }
+        if (expirationMillis < System.currentTimeMillis()) {
+            blacklist.remove(token);
+            return false;
+        }
+        return true;
+    }
+
+    @Scheduled(fixedRate = 60 * 60 * 1000)
+    public void cleanupExpiredBlacklistEntries() {
+        long now = System.currentTimeMillis();
+        blacklist.entrySet().removeIf(entry -> entry.getValue() < now);
     }
 }
