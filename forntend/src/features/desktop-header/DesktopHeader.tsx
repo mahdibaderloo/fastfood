@@ -19,11 +19,11 @@ function DesktopHeader() {
           className="flex items-center cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <p className="text-xl dark:text-amber-300">P!ZZ</p>
+          <p className="text-4xl dark:text-amber-300">P!ZZ</p>
           {theme === "dark" ? (
-            <img src={pizzaDarkIcon} alt="pizza" className="w-3.5 rotate-180" />
+            <img src={pizzaDarkIcon} alt="pizza" className="w-6.5 rotate-180" />
           ) : (
-            <img src={pizzaIcon} alt="pizza" className="w-3.5 rotate-180" />
+            <img src={pizzaIcon} alt="pizza" className="w-6.5 rotate-180" />
           )}
         </div>
         <NavbarTools />

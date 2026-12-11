@@ -73,8 +73,8 @@ function Search({ items }: SearchProps) {
   }
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-md lg:w-50">
-      <div className="bg-neutral-50 lg:bg-amber-100 flex lg:h-8 items-center justify-between py-2 px-2 gap-3 rounded-lg sm:rounded-full border border-neutral-200 lg:border-amber-100">
+    <div ref={containerRef} className="relative w-full max-w-md lg:w-80">
+      <div className="bg-neutral-50 lg:bg-amber-100 flex lg:h-10 items-center justify-between py-2 px-2 gap-3 rounded-lg sm:rounded-full border border-neutral-200 lg:border-amber-100">
         <input
           type="text"
           value={query}
@@ -82,9 +82,9 @@ function Search({ items }: SearchProps) {
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder="Search for..."
-          className="w-full outline-none text-neutral-800 text-sm lg:text-[0.8rem]"
+          className="w-full outline-none text-neutral-800 text-sm lg:text-[1rem]"
         />
-        <BiSearchAlt size={41} className="text-neutral-600 lg:w-5" />
+        <BiSearchAlt size={41} className="text-neutral-600 lg:w-8" />
       </div>
 
       {isOpen && query && (
@@ -93,7 +93,7 @@ function Search({ items }: SearchProps) {
             <li
               key={item.id}
               onMouseDown={() => handleSelect(item)}
-              className="px-3 py-2 cursor-pointer transition-colors hover:bg-neutral-100 text-neutral-700 text-sm"
+              className="px-3 py-2 cursor-pointer transition-colors hover:bg-amber-200 text-neutral-700 text-lg"
             >
               {item.productName}
             </li>

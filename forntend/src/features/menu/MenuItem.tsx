@@ -59,7 +59,7 @@ function MenuItem({ item }: MenuItem) {
 
   return (
     <li
-      className="bg-amber-50 rounded-lg w-[48%] sm:w-[10rem] flex flex-col p-2 relative"
+      className="bg-amber-50 rounded-lg w-[48%] sm:w-[14rem] lg:w-[15rem] xl:w-[16rem] h-[20rem] lg:h-[22rem] flex flex-col p-2 relative"
       onClick={handleNavigate}
     >
       <p className="self-end lg:cursor-pointer">
@@ -83,14 +83,16 @@ function MenuItem({ item }: MenuItem) {
         className="w-full h-24 sm:h-[9rem] mt-2 object-cover rounded-lg lg:cursor-pointer"
         loading="lazy"
       />
-      <p className="text-[0.6rem] sm:text-[0.8rem] text-neutral-900 mt-2">
+      <p className="text-[1rem] sm:text-[1.2rem] lg:text-[1.3rem] text-neutral-900 mt-auto">
         {item.productName}
       </p>
-      <p className="mt-2 text-neutral-800 sm:text-lg">${item.price}</p>
+      <p className="mt-2 text-neutral-800 text-[1.2rem] sm:text-[1.3rem] lg:text-[1.5rem]">
+        ${item.price}
+      </p>
       {isItemInCart ? (
         <button
           title="Remove from cart"
-          className="self-end bg-amber-200 absolute right-0 bottom-0 p-2 sm:p-2.5 rounded-tl-lg rounded-br-lg lg:cursor-pointer"
+          className="self-end bg-amber-200 absolute right-0 bottom-0 p-2 sm:p-2.5 lg:p-3 xl:p-3.5 rounded-tl-lg rounded-br-lg lg:cursor-pointer xl:text-xl hover:bg-amber-300 transition-all"
           onClick={handleRemoveItemFromCart}
         >
           <IoMdRemove />
@@ -98,7 +100,7 @@ function MenuItem({ item }: MenuItem) {
       ) : (
         <button
           title="Add to cart"
-          className="self-end bg-amber-200 absolute right-0 bottom-0 p-2 sm:p-2.5 rounded-tl-lg rounded-br-lg lg:cursor-pointer"
+          className="self-end bg-amber-200 absolute right-0 bottom-0 p-2 sm:p-2.5 lg:p-3 xl:p-3.5 rounded-tl-lg rounded-br-lg lg:cursor-pointer xl:text-xl hover:bg-amber-300 transition-all"
           onClick={handleAddItemToCart}
         >
           <IoMdAdd />

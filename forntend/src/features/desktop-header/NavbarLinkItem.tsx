@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useMatch } from "react-router-dom";
 
 interface Item {
   item: {
@@ -12,10 +12,12 @@ interface Item {
 }
 
 function NavbarLinkItem({ item }: Item) {
+  const isActive = useMatch(item.path);
+
   return (
     <li
       title={item.title}
-      className="w-8 h-8 p-1.5 rounded-full bg-amber-100 flex justify-center items-center cursor-pointer"
+      className={`w-10 h-10 p-2 rounded-full ${isActive ? "bg-amber-200" : "bg-amber-100"} hover:bg-amber-200 transition-all flex justify-center items-center cursor-pointer`}
     >
       <NavLink to={item.path}>
         {({ isActive }) => (isActive ? item.activeIcon : item.notActiveIcon)}
