@@ -13,6 +13,8 @@ import com.app.pizza.user.entity.User;
 import com.app.pizza.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +29,19 @@ public class CommentService {
     private final CommentMapper mapper;
     private final UserRepository userRepository;
     private final JwtService jwtService;
+
+    @Transactional(readOnly = true)
+    public Page<CommentResponseDto> getAllComments(Pageable pageable) {
+        Page<Comment> comments = commentRepository.findAllActive(pageable);
+
+        if (!comments.hasContent()) {
+            log.info("There is no comment");
+            return Page.empty(pageable);
+        }
+
+        log.info("Get all comments");
+        return comments.map(mapper::buildCommentResponse);
+    }
 
     @Transactional
     public CommentResponseDto addComment(String token, Long productId, CommentRequestDto request) {
